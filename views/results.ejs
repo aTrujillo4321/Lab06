@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head.ejs") %>
+</head>
+
+<body>
+    <h1 class="bg-primary text-white p-4"> Famous Quotes </h1>
+
+    <% for (let row of rows) { %>
+        "<%= row.quote %>"<br>
+        <a class="authors" href="#" authorId="<%= row.authorId %>" data-bs-toggle="modal" data-bs-target="#authorModal">
+            <%= row.firstName%><%= row.lastName%>
+        </a>
+        <br><br>
+    <% } %>
+
+    <div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="authorModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="authorModalLabel">Author Information</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <h2 id="authorName"></h2>
+                    <img id="authorImage" src="" alt="Author Portrait" class="img-fluid">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include("partials/footer.ejs") %>
+
+    <script>
+        let authorLinks = document.querySelectorAll(".authors");
+        for (let i of authorLinks) {
+            i.addEventListener("click", getAuthorInfo);
+         }
+
+        function $(selector) {
+            return document.querySelector(selector);
+         }
+
+        async function getAuthorInfo() {
+            $("#authorName").textContent = "Loading";
+            $("#authorImage").src = "";
+            let authorId = this.getAttribute("authorId")
+            let url = "/api/authors/" + authorId;
+            let response = await fetch(url);
+            let data = await response.json();
+            console.log(data);
+            $("#authorName").textContent = data[0].firstName + " " + data[0].lastName;
+            $("#authorImage").src = data[0].portrait;
+        }
+    </script>
+</body>
+
+</html>

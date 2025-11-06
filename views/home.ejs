@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <%- include("partials/head.ejs") %>
+</head>
+<body class = "text-center">
+    <h1 class = "bg-primary text-white p-4"> Famous Quotes </h1>
+
+    <form action = "/searchByKeyword" method = "GET">
+        <label> KeyWord: <input type = "text" name = "keyword"></label>
+        <button class = "btn btn-outline-success"> Search </button>
+    </form>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <p style="color: red; margin-top: 10px;"><%= error %></p>
+    <% } %>
+
+    <br>
+
+    <form action = "/searchByAuthor" method="GET">
+        Author:
+        <select name = "authorId">
+            <% for (let row of authors) { %>
+                <option value = "<%=row.authorId %>"> <%=row.firstName%>  <%=row.lastName%></option>
+            <% } %>
+        </select>
+        <button class = "btn btn-outline-success"> Search </button>
+    </form>
+
+    <br>
+
+    <form action = "/searchByCategory" method="GET">
+        Category:
+        <select name = "category">
+            <% for (let row of categories) { %>
+                <option value = "<%=row.category %>"> <%=row.category%></option>
+            <% } %>
+        </select>
+        <button class = "btn btn-outline-success"> Search </button>
+    </form>
+
+    <br>
+
+    <form action = "/searchByLikes" method = "GET">
+        Likes:
+        <label> Min: <input type = "number" name = "minLikes"></label>
+        <label> Max: <input type = "number" name = "maxLikes"></label>
+        <button class = "btn btn-outline-success"> Search </button>
+    </form>
+
+
+    <%- include("partials/footer.ejs") %>
+
+</body>
+</html>
